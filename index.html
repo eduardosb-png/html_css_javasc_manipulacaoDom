@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Produtos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Cabeçalho -->
+    <header>
+      <h1>Cadastro de Produtos</h1>
+      <button class="btn-secondary" id="btnTema">🌙 Tema escuro</button>
+    </header>
+
+    <!-- Formulário -->
+    <section>
+      <h2>Novo produto</h2>
+
+      <!-- Mensagem de erro (requisito 10) -->
+      <p id="msg-erro"></p>
+
+      <div class="campo">
+        <label for="nome">Nome do produto</label>
+        <input type="text" id="nome" placeholder="Ex.: Camiseta Branca M" />
+      </div>
+
+      <div class="campo">
+        <label for="preco">Preço (R$)</label>
+        <input type="number" id="preco" placeholder="0.00" min="0" step="0.01" />
+      </div>
+
+      <div class="campo">
+        <label for="categoria">Categoria</label>
+        <select id="categoria">
+          <option value="" disabled selected>Selecione...</option>
+          <option>Eletrônicos</option>
+          <option>Roupas</option>
+          <option>Alimentos</option>
+          <option>Móveis</option>
+          <option>Outros</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" id="btnCadastrar">Cadastrar produto</button>
+    </section>
+
+    <!-- Último produto cadastrado (requisito 4 e 5) -->
+    <div id="destaque" style="display: none;">
+      <p>Último produto cadastrado:</p>
+      <strong id="destaque-nome"></strong>
+      <p id="destaque-info"></p>
+    </div>
+
+    <!-- Lista de produtos -->
+    <section>
+      <div class="lista-header">
+        <h2 style="margin-bottom: 0;">Produtos cadastrados</h2>
+        <button class="btn-danger" id="btnLimpar">Limpar lista</button>
+      </div>
+      <ul id="lista"></ul>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
