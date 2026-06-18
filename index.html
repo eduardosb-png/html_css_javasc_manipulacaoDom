@@ -4,66 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cadastro de Produtos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
+  <section class="section">
+    <div class="container" style="max-width: 600px;">
 
-    <!-- Cabeçalho -->
-    <header>
-      <h1>Cadastro de Produtos</h1>
-      <button class="btn-secondary" id="btnTema">🌙 Tema escuro</button>
-    </header>
-
-    <!-- Formulário -->
-    <section>
-      <h2>Novo produto</h2>
-
-      <!-- Mensagem de erro (requisito 10) -->
-      <p id="msg-erro"></p>
-
-      <div class="campo">
-        <label for="nome">Nome do produto</label>
-        <input type="text" id="nome" placeholder="Ex.: Camiseta Branca M" />
+      <div class="level mb-5">
+        <div class="level-left">
+          <h1 class="title is-4">Cadastro de Produtos</h1>
+        </div>
+        <div class="level-right">
+          <button class="button is-light" id="btnTema">Tema escuro</button>
+        </div>
       </div>
 
-      <div class="campo">
-        <label for="preco">Preço (R$)</label>
-        <input type="number" id="preco" placeholder="0.00" min="0" step="0.01" />
+      <div class="box">
+        <h2 class="subtitle is-6">Novo produto</h2>
+
+        <div class="notification is-danger is-light" id="msg-erro" style="display: none;"></div>
+
+        <div class="field">
+          <label class="label" for="nome">Nome do produto</label>
+          <div class="control">
+            <input class="input" type="text" id="nome" placeholder="Ex.: Camiseta Branca M" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="preco">Preço (R$)</label>
+          <div class="control">
+            <input class="input" type="number" id="preco" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="categoria">Categoria</label>
+          <div class="control">
+            <div class="select is-fullwidth">
+              <select id="categoria">
+                <option value="" disabled selected>Selecione...</option>
+                <option>Eletrônicos</option>
+                <option>Roupas</option>
+                <option>Alimentos</option>
+                <option>Móveis</option>
+                <option>Outros</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="button is-link" id="btnCadastrar">Cadastrar produto</button>
       </div>
 
-      <div class="campo">
-        <label for="categoria">Categoria</label>
-        <select id="categoria">
-          <option value="" disabled selected>Selecione...</option>
-          <option>Eletrônicos</option>
-          <option>Roupas</option>
-          <option>Alimentos</option>
-          <option>Móveis</option>
-          <option>Outros</option>
-        </select>
+      <div class="notification is-link is-light" id="destaque" style="display: none;">
+        <p class="is-size-7 has-text-weight-semibold">Último produto cadastrado:</p>
+        <p class="titleProduct is-7 mb-1" id="destaque-nome"></p>
+        <p class="is-size-9" id="destaque-info"></p>
       </div>
 
-      <button class="btn-primary" id="btnCadastrar">Cadastrar produto</button>
-    </section>
+      <div class="box">
+        <div class="level mb-4">
+          <div class="level-left">
+            <h2 class="subtitle is-6 has-text-grey mb-0">Produtos cadastrados</h2>
+          </div>
+          <div class="level-right">
+            <button class="button is-danger is-light is-small" id="btnLimpar">Limpar lista</button>
+          </div>
+        </div>
+        <ul id="lista"></ul>
+      </div>
 
-    <!-- Último produto cadastrado (requisito 4 e 5) -->
-    <div id="destaque" style="display: none;">
-      <p>Último produto cadastrado:</p>
-      <strong id="destaque-nome"></strong>
-      <p id="destaque-info"></p>
     </div>
-
-    <!-- Lista de produtos -->
-    <section>
-      <div class="lista-header">
-        <h2 style="margin-bottom: 0;">Produtos cadastrados</h2>
-        <button class="btn-danger" id="btnLimpar">Limpar lista</button>
-      </div>
-      <ul id="lista"></ul>
-    </section>
-
-  </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
